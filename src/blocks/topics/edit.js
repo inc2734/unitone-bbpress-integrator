@@ -22,7 +22,6 @@ export default function ( { attributes, setAttributes } ) {
 					title={ __( 'General', 'unitone-bbpress-integrator' ) }
 				>
 					<TextControl
-						__next40pxDefaultSize
 						__nextHasNoMarginBottom
 						label={ __( 'Title', 'unitone-bbpress-integrator' ) }
 						value={ title }
@@ -34,7 +33,6 @@ export default function ( { attributes, setAttributes } ) {
 					/>
 
 					<RangeControl
-						__next40pxDefaultSize
 						__nextHasNoMarginBottom
 						label={ __(
 							'Maximum topics to show',
@@ -53,7 +51,6 @@ export default function ( { attributes, setAttributes } ) {
 					/>
 
 					<TextControl
-						__next40pxDefaultSize
 						__nextHasNoMarginBottom
 						label={ __(
 							'Parent Forum ID',
@@ -100,7 +97,6 @@ export default function ( { attributes, setAttributes } ) {
 					/>
 
 					<SelectControl
-						__next40pxDefaultSize
 						__nextHasNoMarginBottom
 						label={ __( 'Order By', 'unitone-bbpress-integrator' ) }
 						value={ orderBy }

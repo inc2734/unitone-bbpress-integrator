@@ -2,8 +2,8 @@
 /**
  * Plugin name: unitone bbPress integrator
  * Version: 2.0.0
- * Tested up to: 7.0
- * Requires at least: 7.0
+ * Tested up to: 7.1
+ * Requires at least: 7.1
  * Requires PHP: 7.4
  * Requires unitone: 27.0.0
  * Description: This plugin makes unitone beautifully display bbPress and adds some features.
