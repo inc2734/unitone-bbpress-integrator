@@ -41,6 +41,7 @@ define( 'GUTENBERG_LOAD_VENDOR_SCRIPTS', false );
 function _manually_load_plugin() {
 	$theme_dir = __DIR__ . '/../.themes/unitone';
 	$current_theme = basename( $theme_dir );
+	register_theme_directory( dirname( $theme_dir ) );
 	// $theme_root = dirname( $theme_dir );
 	// add_filter( 'theme_root', function() use ( $theme_root ) {
 	// 	return $theme_root;
