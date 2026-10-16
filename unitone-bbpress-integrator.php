@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin name: unitone bbPress integrator
- * Version: 3.0.0
+ * Version: 3.0.1
  * Tested up to: 7.1
  * Requires at least: 7.1
  * Requires PHP: 7.4
