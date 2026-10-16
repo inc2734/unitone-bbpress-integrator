@@ -45,7 +45,7 @@
 		"posttest:php:lint": "wp-env stop --config=.wp-env.tests.json",
 		"test:lint:php": "npm run test:php:lint",
 		"test:lint": "run-s test:lint:*",
-		"pretest:php:unit": "npm run test:php:start && npm run test-composer -- install && npm run test-composer -- install-theme && npm run test-composer -- install-plugin",
+		"pretest:php:unit": "npm run test:php:start && npm run test-composer -- install && npm run test-composer -- install-theme && npm --prefix .themes/unitone ci && npm --prefix .themes/unitone run build && npm run test-composer -- install-plugin",
 		"test:php:unit": "wp-env run --config=.wp-env.tests.json --env-cwd=wp-content/plugins/unitone-bbpress-integrator wordpress vendor/bin/phpunit -c .phpunit.xml.dist --verbose",
 		"posttest:php:unit": "wp-env stop --config=.wp-env.tests.json",
 		"test:unit:php": "npm run test:php:unit",
