@@ -35,6 +35,9 @@ require_once $_tests_dir . '/includes/functions.php';
 // while.
 define( 'GUTENBERG_LOAD_VENDOR_SCRIPTS', false );
 
+// Allow bbPress to load template parts when rendering blocks.
+define( 'WP_USE_THEMES', true );
+
 /**
  * Manually load the plugin being tested.
  */

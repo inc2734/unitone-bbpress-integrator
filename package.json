@@ -1,14 +1,14 @@
 {
 	"engines": {
-		"node": ">=22.0.0",
-		"npm": ">=10.2.3"
+		"node": ">=24.22.1",
+		"npm": ">=11.19.1"
 	},
 	"volta": {
-		"node": "24.19.0"
+		"node": "24.22.1"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^11.13.0",
-		"@wordpress/scripts": "^34.1.0",
+		"@wordpress/env": "^12.0.0",
+		"@wordpress/scripts": "^37.0.0",
 		"autoprefixer": "^10.5.4",
 		"cpy-cli": "^7.0.0",
 		"cssnano": "^8.0.6",
@@ -38,19 +38,20 @@
 		"wp": "wp-env run --env-cwd=wp-content/plugins/unitone-bbpress-integrator cli wp",
 		"composer": "wp-env run --env-cwd=wp-content/plugins/unitone-bbpress-integrator cli composer",
 		"test:php:start": "wp-env start --config=.wp-env.tests.json",
-		"test-composer": "wp-env run --config=.wp-env.tests.json --env-cwd=wp-content/plugins/unitone-bbpress-integrator cli composer",
+		"test:php:stop": "wp-env stop --config=.wp-env.tests.json",
+		"test-composer": "wp-env run cli --config=.wp-env.tests.json --env-cwd=wp-content/plugins/unitone-bbpress-integrator composer",
 		"test:lint:blocks": "wp-scripts lint-js src/blocks",
-		"pretest:php:lint": "npm run test:php:start && npm run test-composer -- install",
-		"test:php:lint": "npm run test-composer -- lint",
-		"posttest:php:lint": "wp-env stop --config=.wp-env.tests.json",
-		"test:lint:php": "npm run test:php:lint",
+		"pretest:php:lint": "npm run test:php:start && npm run test-composer -- install --no-interaction",
+		"test:php:lint": "wp-env run wordpress --config=.wp-env.tests.json --env-cwd=wp-content/plugins/unitone-bbpress-integrator composer run-script lint",
+		"posttest:php:lint": "npm run test:php:stop",
+		"test:lint:php": "npm run test:php:lint || (test_status=$?; npm run test:php:stop; exit $test_status)",
 		"test:lint": "run-s test:lint:*",
-		"pretest:php:unit": "npm run test:php:start && npm run test-composer -- install && npm run test-composer -- install-theme && npm --prefix .themes/unitone ci && npm --prefix .themes/unitone run build && npm run test-composer -- install-plugin",
-		"test:php:unit": "wp-env run --config=.wp-env.tests.json --env-cwd=wp-content/plugins/unitone-bbpress-integrator wordpress vendor/bin/phpunit -c .phpunit.xml.dist --verbose",
-		"posttest:php:unit": "wp-env stop --config=.wp-env.tests.json",
-		"test:unit:php": "npm run test:php:unit",
+		"pretest:php:unit": "npm run test:php:start && npm run test-composer -- install --no-interaction && npm run test-composer -- install-theme && npm --prefix .themes/unitone ci && npm --prefix .themes/unitone run build && npm run test-composer -- install-plugin",
+		"test:php:unit": "wp-env run wordpress --config=.wp-env.tests.json --env-cwd=wp-content/plugins/unitone-bbpress-integrator vendor/bin/phpunit -- -c .phpunit.xml.dist --verbose",
+		"posttest:php:unit": "npm run test:php:stop",
+		"test:unit:php": "npm run test:php:unit || (test_status=$?; npm run test:php:stop; exit $test_status)",
 		"test:unit": "run-s test:unit:*",
-		"test": "run-s test:*",
+		"test": "run-s test:lint test:unit",
 		"clean:css": "rimraf dist/css && mkdir -p dist/css",
 		"clean:js": "rimraf dist/js && mkdir -p dist/js",
 		"clean:zip": "rimraf unitone-bbpress-integrator.zip",
